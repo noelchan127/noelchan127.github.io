@@ -8,7 +8,7 @@ Read this first, whichever AI tool you are (Claude, Codex, Gemini, etc.). `CLAUD
 - Keep this repo free of personal details: it is public.
 
 ## What it is
-- The GitHub Pages user site for the owner's account: one static page, `index.html`, plus screenshots in `images/` (WebP, 1200 × 750). No build step, no JavaScript, no external fonts or requests. A Content Security Policy meta tag enforces this; keep it.
+- The GitHub Pages user site for the owner's account: one static page, `index.html`, plus screenshots in `images/` (WebP: `<repo>.webp` at 1200 × 750 and `<repo>-600.webp` at 600 × 375, used through `srcset`), `favicon.svg`, `apple-touch-icon.png`, `images/social-preview.png` (1200 × 630 link-preview image) and `robots.txt`. No build step, no JavaScript, no external fonts or requests. A Content Security Policy meta tag enforces this; keep it.
 - Pages source: "Deploy from a branch", `main`, `/ (root)`. `.nojekyll` turns off Jekyll processing.
 - Download buttons point to each app's `/releases/latest`, so the page doesn't need changing when an app is released. Change it only when an app is added, removed or renamed, or its description or screenshot needs updating.
 
@@ -19,7 +19,11 @@ Read this first, whichever AI tool you are (Claude, Codex, Gemini, etc.). `CLAUD
 - Don't add a root `404.html` without checking it doesn't affect the apps' sites.
 
 ## Adding an app
-1. Add a screenshot to `images/<repo-name>.webp` at 1200 × 750.
-2. Copy an existing `<article class="card">` in `index.html` and update the name, description, platform chips and links.
+1. Add screenshots `images/<repo-name>.webp` (1200 × 750) and `images/<repo-name>-600.webp` (600 × 375). Cards below the first row use `loading="lazy"`.
+2. Copy an existing `<article class="card">` in `index.html` and update the name, description, platform chips and links. Check every claim against the app's README; "Web" means a GitHub Pages version exists, "Single HTML file" means the release has an offline HTML file.
 3. Add it to the list in `README.md`.
 4. Check the page in light and dark mode, at desktop and phone widths, then push to `main`.
+
+## Checks before pushing
+- No horizontal scrolling at 320 px wide, light and dark mode, no console or CSP errors.
+- Lighthouse (`npx lighthouse`) performance, accessibility and best practices should stay at 100.
