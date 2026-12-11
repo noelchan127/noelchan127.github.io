@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Noel Chan · Apps</title>
+<meta name="description" content="Free, open-source apps by Noel Chan that run offline: a scientific calculator, a 3D CAD viewer, a CPU/RAM/GPU benchmark, display test patterns and a refresh rate switcher for Windows laptops.">
+<meta property="og:title" content="Noel Chan · Apps">
+<meta property="og:description" content="Free, open-source apps that run offline, on Windows, Android and in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://noelchan127.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M19 46V18h6l14 19V18h6v28h-6L25 27v19z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #16181d; --muted: #5b6270; --line: #e3e6eb;
+    --accent: #2563eb; --accent-text: #ffffff; --chip: #eef1f5; --warn-bg: #fff7e6; --warn: #8a5a00;
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 4px 16px rgba(16,24,40,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --card: #171a21; --text: #e9ecf1; --muted: #9aa3b2; --line: #272c36;
+      --accent: #4f8cff; --accent-text: #0b1020; --chip: #222733; --warn-bg: #2a2212; --warn: #f0c36b;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 28px; }
+  h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 46em; margin: 0; }
+  .points { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 18px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .95rem; }
+  .points li::before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; padding: 8px 0 40px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .shot { display: block; aspect-ratio: 16 / 10; background: var(--chip); border-bottom: 1px solid var(--line); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  h2 { font-size: 1.25rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .desc { margin: 0 0 12px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .chips li { background: var(--chip); border-radius: 999px; padding: 2px 10px; font-size: .82rem; font-weight: 600; }
+  .note { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 8px 12px; font-size: .88rem; margin: 0 0 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 14px;
+    border-radius: 10px; font-weight: 600; font-size: .93rem; text-decoration: none;
+    border: 1px solid var(--line); color: var(--text); background: transparent;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible, .shot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .info { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 0 0 40px; }
+  .info h2 { font-size: 1.1rem; }
+  .info p { margin: 8px 0 0; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: .9rem; }
+  footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Noel Chan · Apps</h1>
+    <p class="lead">Small, free apps I made for my own use and share in case they help you too. They run on your own device, work offline and don't collect anything.</p>
+    <ul class="points">
+      <li>Free and open source</li>
+      <li>Works offline</li>
+      <li>No ads, accounts or tracking</li>
+    </ul>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <a class="shot" href="https://noelchan127.github.io/natural-display-calculator/" aria-label="Open Natural Display Calculator in your browser">
+        <img src="images/natural-display-calculator.webp" width="1200" height="750" alt="Natural Display Calculator on Windows, with the calculator on the left and two graphed functions on the right">
+      </a>
+      <div class="body">
+        <h2>Natural Display Calculator</h2>
+        <p class="desc">A scientific and graphing calculator that writes maths the way a textbook does, with exact answers like ⅔ or √2. Its Solve tab works through derivatives, integrals, equations, matrices and geometry step by step.</p>
+        <ul class="chips"><li>Windows</li><li>Android</li><li>Web</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://noelchan127.github.io/natural-display-calculator/">Open in browser</a>
+          <a class="btn" href="https://github.com/noelchan127/natural-display-calculator/releases/latest">Download</a>
+          <a class="btn" href="https://github.com/noelchan127/natural-display-calculator">Details &amp; source</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="https://noelchan127.github.io/offline-cad-viewer/" aria-label="Open Offline CAD Viewer in your browser">
+        <img src="images/offline-cad-viewer.webp" width="1200" height="750" alt="Offline CAD Viewer showing a STEP assembly with its parts list and the selected part's size">
+      </a>
+      <div class="body">
+        <h2>Offline CAD Viewer</h2>
+        <p class="desc">Opens 3D CAD files (STEP, IGES, STL, OBJ and more) quickly, with a parts tree, section views and measuring. Files never leave your device.</p>
+        <ul class="chips"><li>Windows</li><li>Android</li><li>Web</li><li>Single HTML file</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://noelchan127.github.io/offline-cad-viewer/">Open in browser</a>
+          <a class="btn" href="https://github.com/noelchan127/offline-cad-viewer/releases/latest">Download</a>
+          <a class="btn" href="https://github.com/noelchan127/offline-cad-viewer">Details &amp; source</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="https://noelchan127.github.io/silicon-sprint/" aria-label="Open Silicon Sprint in your browser">
+        <img src="images/silicon-sprint.webp" width="1200" height="750" alt="Silicon Sprint benchmark page in dark mode, showing device details and the benchmark controls">
+      </a>
+      <div class="body">
+        <h2>Silicon Sprint</h2>
+        <p class="desc">A CPU, RAM and GPU benchmark plus a stress test with a live graph that shows when your device slows down from heat. Save results to compare devices.</p>
+        <ul class="chips"><li>Any browser</li><li>Installable</li><li>Single HTML file</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://noelchan127.github.io/silicon-sprint/">Open in browser</a>
+          <a class="btn" href="https://github.com/noelchan127/silicon-sprint/releases/latest">Download</a>
+          <a class="btn" href="https://github.com/noelchan127/silicon-sprint">Details &amp; source</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="https://noelchan127.github.io/display-test-patterns/" aria-label="Open Display Test Patterns in your browser">
+        <img src="images/display-test-patterns.webp" width="1200" height="750" alt="Display Test Patterns showing the colour and saturation pattern">
+      </a>
+      <div class="body">
+        <h2>Display Test Patterns</h2>
+        <p class="desc">Test patterns for tuning any monitor, TV or laptop screen by eye: black level, white clipping, gamma, colour, uniformity, motion clarity and more, each with notes on what to adjust.</p>
+        <ul class="chips"><li>Any browser</li><li>Single HTML file</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://noelchan127.github.io/display-test-patterns/">Open in browser</a>
+          <a class="btn" href="https://github.com/noelchan127/display-test-patterns/releases/latest">Download</a>
+          <a class="btn" href="https://github.com/noelchan127/display-test-patterns">Details &amp; source</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="https://github.com/noelchan127/refresh-rate-switcher" aria-label="Refresh Rate Switcher details">
+        <img src="images/refresh-rate-switcher.webp" width="1200" height="750" alt="Refresh Rate Switcher settings window, set to 120 Hz plugged in and 60 Hz on battery">
+      </a>
+      <div class="body">
+        <h2>Refresh Rate Switcher</h2>
+        <p class="desc">Saves laptop battery by switching the screen's refresh rate automatically: a high rate when plugged in, a lower one on battery. Sits in the system tray and needs no admin rights.</p>
+        <ul class="chips"><li>Windows 10 / 11</li></ul>
+        <p class="note">Not compatible with Windows 11 Dynamic refresh rate (DRR).</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/noelchan127/refresh-rate-switcher/releases/latest">Download</a>
+          <a class="btn" href="https://github.com/noelchan127/refresh-rate-switcher">Details &amp; source</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <section class="info" aria-labelledby="good-to-know">
+    <h2 id="good-to-know">Good to know</h2>
+    <p><strong>Windows warning:</strong> the Windows apps aren't code-signed, so the first time you run one, Windows may show "Windows protected your PC". Choose <strong>More info → Run anyway</strong>. Every download is built by GitHub from the public source code.</p>
+    <p><strong>Problems or ideas:</strong> open an issue on the app's GitHub page. These are one-person hobby projects, so replies may take a while.</p>
+  </section>
+
+  <footer>
+    <p>© 2026 Noel Chan. All apps are free software under the GNU GPL v3 or later.</p>
+    <p><a href="https://github.com/noelchan127">github.com/noelchan127</a></p>
+  </footer>
+</div>
+</body>
+</html>

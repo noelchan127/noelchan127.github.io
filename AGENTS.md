@@ -1,0 +1,25 @@
+# noelchan127.github.io: notes for AI agents
+
+Read this first, whichever AI tool you are (Claude, Codex, Gemini, etc.). `CLAUDE.md` and `GEMINI.md` only point here. `README.md` is for people.
+
+## Working with the owner
+- The owner reviews results, not code. Make the changes, check them, push them and report back in plain language; don't ask him to run commands, edit files, merge or tag.
+- Commit as `Noel Chan <noelchan127@users.noreply.github.com>`, plus any attribution trailer your tool requires.
+- Keep this repo free of personal details: it is public.
+
+## What it is
+- The GitHub Pages user site for the owner's account: one static page, `index.html`, plus screenshots in `images/` (WebP, 1200 × 750). No build step, no JavaScript, no external fonts or requests. A Content Security Policy meta tag enforces this; keep it.
+- Pages source: "Deploy from a branch", `main`, `/ (root)`. `.nojekyll` turns off Jekyll processing.
+- Download buttons point to each app's `/releases/latest`, so the page doesn't need changing when an app is released. Change it only when an app is added, removed or renamed, or its description or screenshot needs updating.
+
+## Shared origin: important
+- Every app's web version (`/natural-display-calculator/`, `/offline-cad-viewer/`, `/silicon-sprint/`, `/display-test-patterns/`) is served from this same origin, https://noelchan127.github.io.
+- Never add a service worker, browser storage (localStorage, IndexedDB, cookies) or cache code to this page: a root-scope service worker would take control of every app's pages, and storage would share space with the apps.
+- Never add a top-level folder with the same name as an app repo; it would be hidden by, or clash with, that app's own site.
+- Don't add a root `404.html` without checking it doesn't affect the apps' sites.
+
+## Adding an app
+1. Add a screenshot to `images/<repo-name>.webp` at 1200 × 750.
+2. Copy an existing `<article class="card">` in `index.html` and update the name, description, platform chips and links.
+3. Add it to the list in `README.md`.
+4. Check the page in light and dark mode, at desktop and phone widths, then push to `main`.

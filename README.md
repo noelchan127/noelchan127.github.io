@@ -1,0 +1,15 @@
+# noelchan127.github.io
+
+The home page for Noel Chan's apps: **[noelchan127.github.io](https://noelchan127.github.io/)**
+
+It lists each app with a screenshot, a short description, and links to open it in the browser, download the latest release, or see its source code:
+
+- [Natural Display Calculator](https://github.com/noelchan127/natural-display-calculator): scientific and graphing calculator (Windows, Android, web)
+- [Offline CAD Viewer](https://github.com/noelchan127/offline-cad-viewer): 3D CAD file viewer (Windows, Android, web)
+- [Silicon Sprint](https://github.com/noelchan127/silicon-sprint): CPU, RAM and GPU benchmark and stress test (web)
+- [Display Test Patterns](https://github.com/noelchan127/display-test-patterns): test patterns for tuning displays (web)
+- [Refresh Rate Switcher](https://github.com/noelchan127/refresh-rate-switcher): automatic refresh rate switching for Windows laptops
+
+## Licence
+
+Copyright © 2026 Noel Chan. This page is free software under the GNU General Public License, version 3 or (at your option) any later version. See [LICENSE](LICENSE).
