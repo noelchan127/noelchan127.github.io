@@ -4,7 +4,7 @@ The home page for Noel Chan's apps: **[noelchan127.github.io](https://noelchan12
 
 It lists each app with a screenshot, a short description, and links to open it in the browser, download the latest release, or see its source code:
 
-- [Natural Display Calculator](https://github.com/noelchan127/natural-display-calculator): scientific and graphing calculator (Windows, Android, web)
+- [Quill Calculator](https://github.com/noelchan127/quill-calculator): scientific and graphing calculator (Windows, Android, web)
 - [Offline CAD Viewer](https://github.com/noelchan127/offline-cad-viewer): 3D CAD file viewer (Windows, Android, web)
 - [Silicon Sprint](https://github.com/noelchan127/silicon-sprint): CPU, RAM and GPU benchmark and stress test (web)
 - [Display Test Patterns](https://github.com/noelchan127/display-test-patterns): test patterns for tuning displays (web)

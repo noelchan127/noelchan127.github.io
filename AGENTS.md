@@ -13,7 +13,7 @@ Read this first, whichever AI tool you are (Claude, Codex, Gemini, etc.). `CLAUD
 - Download buttons point to each app's `/releases/latest`, so the page doesn't need changing when an app is released. Change it only when an app is added, removed or renamed, or its description or screenshot needs updating.
 
 ## Shared origin: important
-- Every app's web version (`/natural-display-calculator/`, `/offline-cad-viewer/`, `/silicon-sprint/`, `/display-test-patterns/`) is served from this same origin, https://noelchan127.github.io.
+- Every app's web version (`/quill-calculator/`, `/offline-cad-viewer/`, `/silicon-sprint/`, `/display-test-patterns/`) is served from this same origin, https://noelchan127.github.io.
 - Never add a service worker, browser storage (localStorage, IndexedDB, cookies) or cache code to this page: a root-scope service worker would take control of every app's pages, and storage would share space with the apps.
 - Never add a top-level folder with the same name as an app repo; it would be hidden by, or clash with, that app's own site.
 - Don't add a root `404.html` without checking it doesn't affect the apps' sites.
