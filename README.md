@@ -8,7 +8,7 @@ It lists each app with a screenshot, a short description, and links to open it i
 - [Offline CAD Viewer](https://github.com/noelchan127/offline-cad-viewer): 3D CAD file viewer (Windows, Android, web)
 - [Silicon Sprint](https://github.com/noelchan127/silicon-sprint): CPU, RAM and GPU benchmark and stress test (web)
 - [Display Test Patterns](https://github.com/noelchan127/display-test-patterns): test patterns for tuning displays (web)
-- [Refresh Rate Switcher](https://github.com/noelchan127/refresh-rate-switcher): automatic refresh rate switching for Windows laptops
+- [PowerHz](https://github.com/noelchan127/powerhz) (formerly Refresh Rate Switcher): automatic refresh rate switching for Windows laptops, including Windows 11 Dynamic refresh rate
 
 ## Licence
 
