@@ -13,10 +13,12 @@ Read this first, whichever AI tool you are (Claude, Codex, Gemini, etc.). `CLAUD
 - Download buttons point to each app's `/releases/latest`, so the page doesn't need changing when an app is released. Change it only when an app is added, removed or renamed, or its description or screenshot needs updating.
 
 ## Shared origin: important
-- Every app's web version (`/quill-calculator/`, `/partscope/`, `/silicon-sprint/`, `/display-test-patterns/`) is served from this same origin, https://noelchan127.github.io.
+- Every app's web version (`/quill-calculator/`, `/partscope/`, `/silicon-sprint/`, `/nitpixel/`) is served from this same origin, https://noelchan127.github.io.
 - Never add a service worker, browser storage (localStorage, IndexedDB, cookies) or cache code to this page: a root-scope service worker would take control of every app's pages, and storage would share space with the apps.
 - Never add a top-level folder with the same name as an app repo; it would be hidden by, or clash with, that app's own site.
-- `offline-cad-viewer/` is the one exception to the folder rule: Partscope's old address (the repo was renamed from `offline-cad-viewer`). Its `index.html` forwards to `/partscope/`, and its `sw.js` replaces the old web version's service worker in browsers that installed it: it clears the old offline copy, unregisters itself and sends open windows to `/partscope/`. Nothing registers it, and its scope can only be `/offline-cad-viewer/`. Keep both files; never create a repo named `offline-cad-viewer`.
+- `offline-cad-viewer/` and `display-test-patterns/` are the exceptions to the folder rule.
+- `display-test-patterns/`: Nitpixel's old address (the repo was renamed from `display-test-patterns`). Its `index.html` forwards to `/nitpixel/`. The old app had no service worker or storage, so nothing else is needed. Keep it; never create a repo named `display-test-patterns`.
+- `offline-cad-viewer/`: Partscope's old address (the repo was renamed from `offline-cad-viewer`). Its `index.html` forwards to `/partscope/`, and its `sw.js` replaces the old web version's service worker in browsers that installed it: it clears the old offline copy, unregisters itself and sends open windows to `/partscope/`. Nothing registers it, and its scope can only be `/offline-cad-viewer/`. Keep both files; never create a repo named `offline-cad-viewer`.
 - Don't add a root `404.html` without checking it doesn't affect the apps' sites.
 
 ## Adding an app
