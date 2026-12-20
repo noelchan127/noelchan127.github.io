@@ -6,6 +6,7 @@ It lists each app with a screenshot, a short description, and links to open it i
 
 - [Quill Calculator](https://github.com/noelchan127/quill-calculator): scientific and graphing calculator (Windows, Android, web)
 - [Partscope](https://github.com/noelchan127/partscope) (formerly Offline CAD Viewer): offline 3D CAD file viewer with measuring, volume and mass (Windows, Android, web)
+- [Barquill](https://github.com/noelchan127/barquill): QR code and barcode reader and generator (Windows, Android, web)
 - [Silicon Sprint](https://github.com/noelchan127/silicon-sprint): CPU, RAM and GPU benchmark and stress test (web)
 - [Nitpixel](https://github.com/noelchan127/nitpixel) (formerly Display Test Patterns): display test patterns for tuning monitors, TVs and laptop screens (web)
 - [PowerHz](https://github.com/noelchan127/powerhz) (formerly Refresh Rate Switcher): automatic refresh rate switching for Windows laptops, including Windows 11 Dynamic refresh rate
