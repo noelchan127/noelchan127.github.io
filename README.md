@@ -2,7 +2,7 @@
 
 The home page for Noel Chan's apps: **[noelchan127.github.io](https://noelchan127.github.io/)**
 
-It lists each app with a screenshot, a short description, and links to open it in the browser, download the latest release, or see its source code:
+It has a light/dark button and lists each app with a screenshot, a short description, the platforms it runs on, and links to open it in the browser, download the latest release, or see its source code:
 
 - [Quill Calculator](https://github.com/noelchan127/quill-calculator): scientific and graphing calculator (Windows, Android, web)
 - [Partscope](https://github.com/noelchan127/partscope) (formerly Offline CAD Viewer): offline 3D CAD file viewer with measuring, volume and mass (Windows, Android, web)
