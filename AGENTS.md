@@ -8,7 +8,7 @@ Read this first, whichever AI tool you are (Claude, Codex, Gemini, etc.). `CLAUD
 - Keep this repo free of personal details: it is public.
 
 ## What it is
-- The GitHub Pages user site for the owner's account: one static page, `index.html`, plus screenshots in `images/` (WebP: `<repo>.webp` at 1200 × 750 and `<repo>-600.webp` at 600 × 375, used through `srcset`), `favicon.svg`, `apple-touch-icon.png`, `images/social-preview.png` (1200 × 630 link-preview image) and `robots.txt`. No build step, no JavaScript, no external fonts or requests. A Content Security Policy meta tag enforces this; keep it.
+- The GitHub Pages user site for the owner's account: one static page, `index.html`, plus screenshots in `images/` (WebP: `<repo>.webp` at 1200 × 750 and `<repo>-600.webp` at 600 × 375, used through `srcset`), `favicon.svg`, `apple-touch-icon.png`, `images/social-preview.png` (1200 × 630 link-preview image; it includes small pictures of Quill Calculator, Partscope and Silicon Sprint, so update it when one of those screenshots changes) and `robots.txt`. No build step, no JavaScript, no external fonts or requests. A Content Security Policy meta tag enforces this; keep it.
 - Pages source: "Deploy from a branch", `main`, `/ (root)`. `.nojekyll` turns off Jekyll processing.
 - Download buttons point to each app's `/releases/latest`, so the page doesn't need changing when an app is released. Change it only when an app is added, removed or renamed, or its description or screenshot needs updating.
 
