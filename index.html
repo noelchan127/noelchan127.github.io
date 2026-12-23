@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-3kBRZNUEIsMFbNYQEMTKFAZx0+ZPetA9q0I1eToSq2o=' 'sha256-MRKayHrKHqweS/IegD0JoKTsFvUcaMPh5bazY4RxKlU='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-3kBRZNUEIsMFbNYQEMTKFAZx0+ZPetA9q0I1eToSq2o=' 'sha256-LRNOudP2tlD7gBjgIXo8I40dmZmg6DXJvbF6Iwh2LIA='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -36,10 +36,10 @@ a{color:var(--blue);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
 .top{display:flex;align-items:center;gap:10px;padding:16px 0}
 .top b{font-size:1.05rem;margin-right:auto}
-.top svg{display:block}
-.top a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px} .top a:hover{text-decoration:underline}
-#look{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
-#look[hidden]{display:none} #look:hover{background:var(--fill)}
+.top svg{display:block;flex:none} .top b,.top a{white-space:nowrap}
+.top a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px}
+#look{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+#look[hidden]{display:none}
 .defs{position:absolute} .sun{display:none!important}
 @media (prefers-color-scheme:dark){:root:not([data-look=light]) .sun{display:block!important}:root:not([data-look=light]) .moon{display:none}}
 :root[data-look=dark] .sun{display:block!important} :root[data-look=dark] .moon{display:none}
@@ -52,25 +52,25 @@ h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.08;letter-spacing:-.03em;fon
 .app{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start;padding-bottom:48px}
 .shot{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--fill);aspect-ratio:16/10}
 .shot img{display:block;width:100%;height:100%;object-fit:cover}
-.shot:hover{border-color:var(--blue)}
 .name{display:flex;gap:12px;align-items:center;margin-top:16px}
-.icon{width:40px;height:40px;flex:none;display:block} .edge{border-radius:9px;box-shadow:0 0 0 1px var(--line)}
+.icon{width:40px;height:40px;flex:none;display:block} .edge{border-radius:9px;outline:1px solid var(--line)}
 h2{font-size:1.2rem;line-height:1.25;letter-spacing:-.01em}
 .name p{color:var(--soft);font-size:.94rem;line-height:1.35}
 .desc{margin-top:12px;text-wrap:pretty}
-.runs{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;align-content:start;font-size:.92rem;font-weight:600} .runs li{display:flex;align-items:center;gap:5px;white-space:nowrap} .runs svg{color:var(--blue);flex:none}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;align-self:start}
-.btn,.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.95rem;white-space:nowrap;border-radius:10px}
-.btn{padding:0 14px;border:1px solid transparent;text-decoration:none;color:var(--ink);background:var(--fill)} .btn:hover{background:var(--line)}
-.btn.main{background:var(--tint);color:var(--blue)} .btn.main:hover{background:var(--tint2)}
+.runs{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:12px;align-content:start;font-size:.89rem;font-weight:600} .runs li{display:flex;align-items:center;gap:4px;white-space:nowrap} .runs svg{color:var(--blue);flex:none}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;align-self:start}
+.btn,.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.93rem;white-space:nowrap;border-radius:10px}
+.btn{padding:0 12px;border:1px solid transparent;text-decoration:none;color:var(--ink);background:var(--fill)}
+.btn.main{background:var(--tint);color:var(--blue)}
 .more{padding:0 8px}
 .know{margin-top:16px;padding:36px 0 44px;border-top:1px solid var(--line)}
 .know dl{display:grid;gap:22px 48px;margin:18px 0 0}
 @media (min-width:760px){.know dl{grid-template-columns:1fr 1fr}}
 dt{font-weight:650} dd{margin:4px 0 0;color:var(--soft);text-wrap:pretty} dd strong{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);font-size:.92rem}
-@media (max-width:619px){.runs{column-gap:10px;font-size:.9rem}.wrap{padding:0 20px}.intro{padding:24px 0 32px}}
-@media (max-width:389px),(min-width:700px) and (max-width:789px),(min-width:1080px) and (max-width:1199px){.runs{column-gap:8px;font-size:.85rem}.runs li{gap:3px}.runs svg{width:16px;height:16px}.acts{gap:6px}.btn{padding:0 10px;font-size:.9rem}.more{padding:0 5px;font-size:.9rem}}
+@media (max-width:619px){.wrap{padding:0 20px}.intro{padding:24px 0 32px}}
+@media (max-width:389px),(min-width:700px) and (max-width:859px),(min-width:1080px) and (max-width:1207px){.runs{column-gap:8px;font-size:.84rem}.runs li{gap:3px}.runs svg{width:16px;height:16px}.btn{padding:0 10px;font-size:.9rem}.more{padding:0 5px;font-size:.9rem}}
+@media (hover:hover){#look:hover{background:var(--fill)}.shot:hover{border-color:var(--blue)}.btn:hover{background:var(--line)}.btn.main:hover{background:var(--tint2)}.top a:hover{text-decoration:underline}}
 @media print{#look,.acts{display:none}.app{break-inside:avoid}}
 </style>
 </head>
@@ -93,42 +93,42 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
   <main>
     <ul class="apps" aria-label="Apps">
       <li class="app">
-        <a class="shot" href="https://noelchan127.github.io/quill-calculator/" tabindex="-1" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="images/quill-calculator-dark-600.webp 600w, images/quill-calculator-dark.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)"><img src="images/quill-calculator-light-600.webp" srcset="images/quill-calculator-light-600.webp 600w, images/quill-calculator-light.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)" width="1200" height="750" fetchpriority="high" decoding="async" alt=""></picture></a>
-        <div class="name"><img class="icon" src="images/icon-quill-calculator.webp" width="40" height="40" loading="lazy" alt=""><div><h2>Quill Calculator</h2><p>Scientific and graphing calculator</p></div></div>
+        <a class="shot" href="https://noelchan127.github.io/quill-calculator/" tabindex="-1" aria-hidden="true"><picture><source media="screen and (prefers-color-scheme: dark)" srcset="images/quill-calculator-dark-800.webp 800w, images/quill-calculator-dark.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)"><img src="images/quill-calculator-light-800.webp" srcset="images/quill-calculator-light-800.webp 800w, images/quill-calculator-light.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)" width="1200" height="750" fetchpriority="high" decoding="async" alt=""></picture></a>
+        <div class="name"><img class="icon" src="images/icon-quill-calculator.webp" width="40" height="40" alt=""><div><h2>Quill Calculator</h2><p>Scientific and graphing calculator</p></div></div>
         <p class="desc">Writes maths the way a textbook does, with exact answers like ⅔ or √2. Solves calculus, equations, matrices and geometry step by step.</p>
         <ul class="runs" aria-label="Runs on"><li><svg width="18" height="18" aria-hidden="true"><use href="#p-W"/></svg>Windows</li><li><svg width="18" height="18" aria-hidden="true"><use href="#p-A"/></svg>Android</li><li><svg width="18" height="18" aria-hidden="true"><use href="#p-w"/></svg>Web</li><li><svg width="18" height="18" aria-hidden="true"><use href="#p-H"/></svg>HTML file</li></ul>
         <div class="acts"><a class="btn main" href="https://noelchan127.github.io/quill-calculator/" aria-label="Open in browser: Quill Calculator">Open in browser</a><a class="btn" href="https://github.com/noelchan127/quill-calculator/releases/latest" aria-label="Download Quill Calculator">Download</a><a class="more" href="https://github.com/noelchan127/quill-calculator" aria-label="Details of Quill Calculator on GitHub">Details</a></div>
       </li>
       <li class="app">
-        <a class="shot" href="https://noelchan127.github.io/partscope/" tabindex="-1" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="images/partscope-dark-600.webp 600w, images/partscope-dark.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)"><img src="images/partscope-light-600.webp" srcset="images/partscope-light-600.webp 600w, images/partscope-light.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)" width="1200" height="750" decoding="async" alt=""></picture></a>
-        <div class="name"><img class="icon" src="images/icon-partscope.webp" width="40" height="40" loading="lazy" alt=""><div><h2>Partscope</h2><p>3D CAD file viewer</p></div></div>
+        <a class="shot" href="https://noelchan127.github.io/partscope/" tabindex="-1" aria-hidden="true"><picture><source media="screen and (prefers-color-scheme: dark)" srcset="images/partscope-dark-800.webp 800w, images/partscope-dark.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)"><img src="images/partscope-light-800.webp" srcset="images/partscope-light-800.webp 800w, images/partscope-light.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)" width="1200" height="750" decoding="async" alt=""></picture></a>
+        <div class="name"><img class="icon" src="images/icon-partscope.webp" width="40" height="40" alt=""><div><h2>Partscope</h2><p>3D CAD file viewer</p></div></div>
         <p class="desc">Opens STEP, IGES, STL, OBJ and more, with section views and measuring. Works out volume, mass and enclosed air.</p>
         <ul class="runs" aria-label="Runs on"><li><svg width="18" height="18" aria-hidden="true"><use href="#p-W"/></svg>Windows</li><li><svg width="18" height="18" aria-hidden="true"><use href="#p-A"/></svg>Android</li><li><svg width="18" height="18" aria-hidden="true"><use href="#p-w"/></svg>Web</li><li><svg width="18" height="18" aria-hidden="true"><use href="#p-H"/></svg>HTML file</li></ul>
         <div class="acts"><a class="btn main" href="https://noelchan127.github.io/partscope/" aria-label="Open in browser: Partscope">Open in browser</a><a class="btn" href="https://github.com/noelchan127/partscope/releases/latest" aria-label="Download Partscope">Download</a><a class="more" href="https://github.com/noelchan127/partscope" aria-label="Details of Partscope on GitHub">Details</a></div>
       </li>
       <li class="app">
-        <a class="shot" href="https://noelchan127.github.io/barquill/" tabindex="-1" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="images/barquill-dark-600.webp 600w, images/barquill-dark.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)"><img src="images/barquill-light-600.webp" srcset="images/barquill-light-600.webp 600w, images/barquill-light.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)" width="1200" height="750" decoding="async" alt=""></picture></a>
-        <div class="name"><img class="icon" src="images/icon-barquill.webp" width="40" height="40" loading="lazy" alt=""><div><h2>Barquill</h2><p>QR and barcode scanner and maker</p></div></div>
+        <a class="shot" href="https://noelchan127.github.io/barquill/" tabindex="-1" aria-hidden="true"><picture><source media="screen and (prefers-color-scheme: dark)" srcset="images/barquill-dark-800.webp 800w, images/barquill-dark.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)"><img src="images/barquill-light-800.webp" srcset="images/barquill-light-800.webp 800w, images/barquill-light.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)" width="1200" height="750" decoding="async" alt=""></picture></a>
+        <div class="name"><img class="icon" src="images/icon-barquill.webp" width="40" height="40" alt=""><div><h2>Barquill</h2><p>QR and barcode scanner and maker</p></div></div>
         <p class="desc">Scans with the camera or from photos and keeps a searchable history. Makes codes with your own logo and tests that they really scan.</p>
         <ul class="runs" aria-label="Runs on"><li><svg width="18" height="18" aria-hidden="true"><use href="#p-W"/></svg>Windows</li><li><svg width="18" height="18" aria-hidden="true"><use href="#p-A"/></svg>Android</li><li><svg width="18" height="18" aria-hidden="true"><use href="#p-w"/></svg>Web</li><li><svg width="18" height="18" aria-hidden="true"><use href="#p-H"/></svg>HTML file</li></ul>
         <div class="acts"><a class="btn main" href="https://noelchan127.github.io/barquill/" aria-label="Open in browser: Barquill">Open in browser</a><a class="btn" href="https://github.com/noelchan127/barquill/releases/latest" aria-label="Download Barquill">Download</a><a class="more" href="https://github.com/noelchan127/barquill" aria-label="Details of Barquill on GitHub">Details</a></div>
       </li>
       <li class="app">
-        <a class="shot" href="https://noelchan127.github.io/silicon-sprint/" tabindex="-1" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="images/silicon-sprint-dark-600.webp 600w, images/silicon-sprint-dark.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)"><img src="images/silicon-sprint-light-600.webp" srcset="images/silicon-sprint-light-600.webp 600w, images/silicon-sprint-light.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)" width="1200" height="750" loading="lazy" decoding="async" alt=""></picture></a>
+        <a class="shot" href="https://noelchan127.github.io/silicon-sprint/" tabindex="-1" aria-hidden="true"><picture><source media="screen and (prefers-color-scheme: dark)" srcset="images/silicon-sprint-dark-800.webp 800w, images/silicon-sprint-dark.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)"><img src="images/silicon-sprint-light-800.webp" srcset="images/silicon-sprint-light-800.webp 800w, images/silicon-sprint-light.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)" width="1200" height="750" loading="lazy" decoding="async" alt=""></picture></a>
         <div class="name"><img class="icon edge" src="images/icon-silicon-sprint.webp" width="40" height="40" loading="lazy" alt=""><div><h2>Silicon Sprint</h2><p>CPU, RAM and GPU benchmark</p></div></div>
         <p class="desc">Scores your device and saves the results so you can compare machines. The stress test graphs any slowdown from heat or power limits.</p>
         <ul class="runs" aria-label="Runs on"><li><svg width="18" height="18" aria-hidden="true"><use href="#p-w"/></svg>Web</li><li><svg width="18" height="18" aria-hidden="true"><use href="#p-H"/></svg>HTML file</li></ul>
         <div class="acts"><a class="btn main" href="https://noelchan127.github.io/silicon-sprint/" aria-label="Open in browser: Silicon Sprint">Open in browser</a><a class="btn" href="https://github.com/noelchan127/silicon-sprint/releases/latest" aria-label="Download Silicon Sprint">Download</a><a class="more" href="https://github.com/noelchan127/silicon-sprint" aria-label="Details of Silicon Sprint on GitHub">Details</a></div>
       </li>
       <li class="app">
-        <a class="shot" href="https://noelchan127.github.io/nitpixel/" tabindex="-1" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="images/nitpixel-dark-600.webp 600w, images/nitpixel-dark.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)"><img src="images/nitpixel-light-600.webp" srcset="images/nitpixel-light-600.webp 600w, images/nitpixel-light.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)" width="1200" height="750" loading="lazy" decoding="async" alt=""></picture></a>
-        <div class="name"><svg class="icon edge" viewBox="0 0 40 40" aria-hidden="true"><clipPath id="r"><rect width="40" height="40" rx="9"/></clipPath><g clip-path="url(#r)"><path fill="#111" d="M0 0h40v40H0z"/><path fill="#fff" d="M7 9h5v22H7z"/><path fill="#ff0" d="M12 9h5v22h-5z"/><path fill="#0ff" d="M17 9h5v22h-5z"/><path fill="#f0f" d="M22 9h5v22h-5z"/><path fill="#f00" d="M27 9h6v22h-6z"/></g></svg><div><h2>Nitpixel</h2><p>Test patterns for screens</p></div></div>
+        <a class="shot" href="https://noelchan127.github.io/nitpixel/" tabindex="-1" aria-hidden="true"><picture><source media="screen and (prefers-color-scheme: dark)" srcset="images/nitpixel-dark-800.webp 800w, images/nitpixel-dark.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)"><img src="images/nitpixel-light-800.webp" srcset="images/nitpixel-light-800.webp 800w, images/nitpixel-light.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)" width="1200" height="750" loading="lazy" decoding="async" alt=""></picture></a>
+        <div class="name"><svg class="icon edge" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><clipPath id="r"><rect width="40" height="40" rx="9"/></clipPath><g clip-path="url(#r)"><path fill="#111" d="M0 0h40v40H0z"/><path fill="#fff" d="M7 9h5v22H7z"/><path fill="#ff0" d="M12 9h5v22h-5z"/><path fill="#0ff" d="M17 9h5v22h-5z"/><path fill="#f0f" d="M22 9h5v22h-5z"/><path fill="#f00" d="M27 9h6v22h-6z"/></g></svg><div><h2>Nitpixel</h2><p>Test patterns for screens</p></div></div>
         <p class="desc">Tune a monitor, TV or laptop by eye: black level, gamma, colour, dead pixels, motion and more. Shows good and bad results, with the fix.</p>
         <ul class="runs" aria-label="Runs on"><li><svg width="18" height="18" aria-hidden="true"><use href="#p-w"/></svg>Web</li><li><svg width="18" height="18" aria-hidden="true"><use href="#p-H"/></svg>HTML file</li></ul>
         <div class="acts"><a class="btn main" href="https://noelchan127.github.io/nitpixel/" aria-label="Open in browser: Nitpixel">Open in browser</a><a class="btn" href="https://github.com/noelchan127/nitpixel/releases/latest" aria-label="Download Nitpixel">Download</a><a class="more" href="https://github.com/noelchan127/nitpixel" aria-label="Details of Nitpixel on GitHub">Details</a></div>
       </li>
       <li class="app">
-        <a class="shot" href="https://github.com/noelchan127/powerhz" tabindex="-1" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="images/powerhz-dark-600.webp 600w, images/powerhz-dark.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)"><img src="images/powerhz-light-600.webp" srcset="images/powerhz-light-600.webp 600w, images/powerhz-light.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)" width="1200" height="750" loading="lazy" decoding="async" alt=""></picture></a>
+        <a class="shot" href="https://github.com/noelchan127/powerhz" tabindex="-1" aria-hidden="true"><picture><source media="screen and (prefers-color-scheme: dark)" srcset="images/powerhz-dark-800.webp 800w, images/powerhz-dark.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)"><img src="images/powerhz-light-800.webp" srcset="images/powerhz-light-800.webp 800w, images/powerhz-light.webp 1200w" sizes="(min-width:1208px) 366px, (min-width:1080px) calc((100vw - 112px)/3), (min-width:700px) calc((100vw - 80px)/2), calc(100vw - 40px)" width="1200" height="750" loading="lazy" decoding="async" alt=""></picture></a>
         <div class="name"><img class="icon" src="images/icon-powerhz.webp" width="40" height="40" loading="lazy" alt=""><div><h2>PowerHz</h2><p>Refresh rate switcher for laptops</p></div></div>
         <p class="desc">Saves battery by using a high refresh rate when plugged in and a lower one on battery. Sits in the system tray and needs no admin rights.</p>
         <ul class="runs" aria-label="Runs on"><li><svg width="18" height="18" aria-hidden="true"><use href="#p-W"/></svg>Windows 10 and 11</li></ul>
@@ -142,7 +142,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
         <div><dt>Web or HTML file?</dt><dd>The web version opens straight away with nothing to install. The HTML file is one download that opens in your browser, even with no internet at all.</dd></div>
         <div><dt>“Windows protected your PC”</dt><dd>Windows may show this the first time you run one of the Windows apps, because they aren't code-signed. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. GitHub builds every download from the public source code.</dd></div>
         <div><dt>Problems and ideas</dt><dd>Open an issue on the app's GitHub page. These are one-person hobby projects, so replies may take a while.</dd></div>
-        <div><dt>Looking for an old name?</dt><dd>Offline CAD Viewer is now Partscope, Display Test Patterns is now Nitpixel, and Refresh Rate Switcher is now PowerHz.</dd></div>
+        <div><dt>Looking for an old name?</dt><dd>Natural Display Calculator is now Quill Calculator, Offline CAD Viewer is now Partscope, Display Test Patterns is now Nitpixel, and Refresh Rate Switcher is now PowerHz.</dd></div>
       </dl>
     </section>
   </main>
@@ -158,19 +158,19 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
   // Point the pictures, the browser's own bar and the button at the look in use.
   function apply() {
     var set = root.dataset.look, dark = isDark();
-    sources.forEach(function (s) { s.media = set ? (dark ? 'all' : 'not all') : '(prefers-color-scheme: dark)'; });
+    sources.forEach(function (s) { s.media = set ? (dark ? 'screen' : 'not all') : 'screen and (prefers-color-scheme: dark)'; });
     bars.forEach(function (m, i) { m.content = set ? barWas[dark ? 1 : 0] : barWas[i]; });
     btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     btn.title = btn.getAttribute('aria-label');
   }
-  // Fetch the other set of pictures as soon as someone reaches for the button, so the switch is instant.
-  var warmed = {};
+  // Fetch the other look's pictures, for the apps already loaded, as soon as someone reaches for the button.
   function warm() {
-    var to = isDark() ? 'light' : 'dark';
-    return warmed[to] || (warmed[to] = Promise.all(sources.map(function (s) {
-      var i = new Image(); i.sizes = s.sizes; i.srcset = to === 'dark' ? s.srcset : s.nextElementSibling.srcset;
-      return i.decode().catch(function () {});
-    })));
+    var toDark = !isDark();
+    sources.forEach(function (s) {
+      var img = s.parentNode.querySelector('img');
+      if (!img.complete || !img.naturalWidth) return;
+      var i = new Image(); i.sizes = s.sizes; i.srcset = toDark ? s.srcset : img.srcset;
+    });
   }
   function flip() {
     var to = isDark() ? 'light' : 'dark', same = to === (sys.matches ? 'dark' : 'light');
@@ -179,21 +179,17 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);fo
     try { if (same) localStorage.removeItem('home-theme'); else localStorage.setItem('home-theme', to); } catch (e) {}
     apply();
   }
-  var busy = false;
   btn.addEventListener('pointerenter', warm); btn.addEventListener('focus', warm);
-  btn.addEventListener('click', function () {
-    if (busy) return; busy = true;
-    Promise.race([warm(), new Promise(function (r) { setTimeout(r, 150); })]).then(function () {
-      busy = false;
-      flip();
-    });
-  });
+  btn.addEventListener('click', flip);
   sys.addEventListener('change', apply);
-  // Keep other open tabs of this page in step.
-  addEventListener('storage', function (e) {
-    if (e.key !== 'home-theme' && e.key !== null) return;
-    if (e.newValue === 'dark' || e.newValue === 'light') root.dataset.look = e.newValue; else delete root.dataset.look;
+  // Follow a choice made in another tab, or before coming back with the Back button.
+  function follow(v) {
+    if (v === 'dark' || v === 'light') root.dataset.look = v; else delete root.dataset.look;
     apply();
+  }
+  addEventListener('storage', function (e) { if (e.key === 'home-theme' || e.key === null) follow(e.newValue); });
+  addEventListener('pageshow', function (e) {
+    if (e.persisted) try { follow(localStorage.getItem('home-theme')); } catch (x) {}
   });
   apply(); btn.hidden = false;
 })();</script>

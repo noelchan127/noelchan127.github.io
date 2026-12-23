@@ -9,19 +9,18 @@ Read this first, whichever AI tool you are (Claude, Codex, Gemini, etc.). `CLAUD
 
 ## What it is
 - The GitHub Pages user site for the owner's account: one static page, `index.html`, plus `images/`, `favicon.svg`, `apple-touch-icon.png` and `robots.txt`. No build step, no external fonts or requests.
-- `images/`: each app has light and dark screenshots, `<repo>-light.webp` and `<repo>-dark.webp` at 1200 × 750 and `-600.webp` versions of both at 600 × 375, and an icon, `icon-<repo>.webp` at 96 × 96 (Nitpixel's is inline SVG in the page). `social-preview.png` (1200 × 630) is the link-preview image; it shows the app names and icons, so update it when an app is added or renamed or its icon changes.
+- `images/`: each app has light and dark screenshots, `<repo>-light.webp` and `<repo>-dark.webp` at 1200 × 750 and `-800.webp` versions of both at 800 × 500, and an icon, `icon-<repo>.webp` at 96 × 96 (Nitpixel's is inline SVG in the page). `social-preview.png` (1200 × 630) is the link-preview image; it shows the app names and icons, so update it when an app is added or renamed or its icon changes.
 - The look: simple, clean and fast. No search box, categories, animations or custom fonts while there are only a few apps.
+- Pages source: "Deploy from a branch", `main`, `/ (root)`. `.nojekyll` turns off Jekyll processing.
+- Download buttons point to each app's `/releases/latest`, so the page doesn't need changing when an app is released. Change it only when an app is added, removed or renamed, or its description or screenshot needs updating.
 
 ## Light/dark button: the only script allowed
 - The page follows the device's light or dark setting until the visitor presses the button. The two inline scripts in `index.html` (a one-line one in `<head>` that stops the wrong colours flashing, and one at the end of `<body>`) exist only for this. Don't add other scripts.
 - The only thing the page may save is the `localStorage` key `home-theme`, holding `light` or `dark`. It is removed when the visitor picks the same look as their device. Never read, change or clear any other key, and never call `localStorage.clear()`: the apps' saved data is in the same storage.
 - The page must work with scripts or storage blocked: the button stays hidden without scripts, and the colours and screenshots still follow the device.
 - The Content Security Policy meta tag allows those two scripts by their SHA-256 hashes. After any change to a script, even a space, update its hash, or the browser blocks it. The browser console shows the hash it expects.
-- The dark colours are written twice in the CSS (device setting, and button): change both. Printing always uses the light colours.
+- The dark colours are written twice in the CSS (device setting, and button): change both. Printing always uses the light colours and screenshots, so the dark ones are limited to `screen`.
 - Don't use a view transition for the switch: it crashed WebKit when graphics acceleration was off.
-
-- Pages source: "Deploy from a branch", `main`, `/ (root)`. `.nojekyll` turns off Jekyll processing.
-- Download buttons point to each app's `/releases/latest`, so the page doesn't need changing when an app is released. Change it only when an app is added, removed or renamed, or its description or screenshot needs updating.
 
 ## Shared origin: important
 - Every app's web version (`/quill-calculator/`, `/partscope/`, `/barquill/`, `/silicon-sprint/`, `/nitpixel/`) is served from this same origin, https://noelchan127.github.io.
